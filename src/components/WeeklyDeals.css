@@ -1,0 +1,133 @@
+
+.deals-section {
+  max-width: 1440px;
+  margin: 70px auto;
+  padding: 0 6%;
+}
+
+.deals-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.deal-card {
+  border: 1px solid #edf0e9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: white;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.deal-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px rgba(36, 88, 60, 0.09);
+}
+
+.deal-image {
+  height: 210px;
+  position: relative;
+  background: #f7f9f5;
+  overflow: hidden;
+}
+
+.deal-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.discount-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #d66b43;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.deal-details {
+  padding: 17px;
+}
+
+.product-category {
+  color: #8b978c;
+  font-size: 11px;
+}
+
+.deal-details h3 {
+  font-family: 'DM Sans', sans-serif;
+  color: #294b35;
+  font-size: 15px;
+  margin: 8px 0 12px;
+}
+
+.product-prices {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.product-prices strong {
+  color: #24583c;
+  font-size: 16px;
+}
+
+.product-prices del {
+  color: #9ba49c;
+  font-size: 12px;
+}
+
+.add-cart-button {
+  width: 100%;
+  padding: 11px;
+  background: #24583c;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-cart-button:hover {
+  background: #173f2a;
+}
+
+@media (max-width: 900px) {
+  .deals-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .deals-section {
+    padding: 0 4%;
+    margin: 45px auto;
+  }
+
+  .deals-grid {
+    gap: 12px;
+  }
+
+  .deal-image {
+    height: 155px;
+  }
+
+  .deal-details {
+    padding: 12px;
+  }
+
+  .deal-details h3 {
+    font-size: 13px;
+  }
+
+  .product-prices {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}

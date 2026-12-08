@@ -1,0 +1,134 @@
+.categories-section {
+  max-width: 1440px;
+  margin: 65px auto;
+  padding: 0 6%;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 30px;
+  gap: 20px;
+}
+
+.section-label {
+  color: #83a94c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  color: #24583c;
+  font-size: 34px;
+  margin: 8px 0;
+}
+
+.section-heading p {
+  color: #7b887e;
+  font-size: 14px;
+}
+
+.view-all-link {
+  color: #24583c;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  padding-bottom: 5px;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.category-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px;
+  background: #f7f9f5;
+  border: 1px solid #edf1e9;
+  border-radius: 10px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(36, 88, 60, 0.09);
+}
+
+.category-image {
+  width: 105px;
+  height: 100px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.category-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.category-card:hover img {
+  transform: scale(1.07);
+}
+
+.category-info h3 {
+  color: #294b35;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.category-info span {
+  color: #83a94c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .category-image {
+    width: 85px;
+    height: 85px;
+  }
+}
+
+@media (max-width: 550px) {
+  .categories-section {
+    margin: 45px auto;
+    padding: 0 4%;
+  }
+
+  .section-heading h2 {
+    font-size: 27px;
+  }
+
+  .section-heading p {
+    font-size: 12px;
+  }
+
+  .categories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .category-card {
+    padding: 11px;
+  }
+
+  .category-image {
+    width: 85px;
+    height: 80px;
+  }
+}

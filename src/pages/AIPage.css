@@ -1,0 +1,168 @@
+.ai-page {
+  width: min(100% - 40px, 1000px);
+  margin: 55px auto;
+  color: #24352b;
+}
+
+.ai-page-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.ai-eyebrow {
+  color: #25834d;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.ai-page-heading h1 {
+  margin: 10px 0;
+  font-family: "DM Serif Display", serif;
+  font-size: clamp(32px, 5vw, 46px);
+}
+
+.ai-page-heading p {
+  color: #718077;
+}
+
+.ai-form {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 28px;
+  display: grid;
+  gap: 18px;
+  background: #fff;
+  border: 1px solid #e3ece5;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(25, 65, 39, 0.06);
+}
+
+.ai-form label {
+  display: grid;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.ai-form input,
+.ai-form select,
+.ai-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dce6de;
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+  color: #24352b;
+}
+
+.ai-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.ai-form button {
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #21834a;
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ai-form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.ai-results {
+  margin: 35px auto;
+  padding: 25px;
+  border: 1px solid #e3ece5;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.ai-results h2,
+.ai-results h3 {
+  color: #245b39;
+}
+
+.ai-day {
+  margin-top: 22px;
+  padding: 18px;
+  background: #f5faf6;
+  border-radius: 10px;
+}
+
+.ai-meal {
+  padding: 12px 0;
+  border-bottom: 1px solid #e0eae2;
+}
+
+.ai-meal:last-child {
+  border-bottom: 0;
+}
+
+.ai-meal p,
+.ai-product p {
+  margin: 5px 0 0;
+  color: #718077;
+  font-size: 14px;
+}
+
+.ai-product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.ai-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #e3ece5;
+  border-radius: 10px;
+}
+
+.ai-product img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.ai-total {
+  margin-top: 25px;
+  padding: 18px;
+  background: #f1f8f2;
+  border-radius: 10px;
+  line-height: 1.7;
+}
+
+.ai-total strong {
+  font-size: 19px;
+  color: #21834a;
+}
+
+.ai-error {
+  margin: 20px auto;
+  text-align: center;
+  color: #c0392b;
+}
+
+@media (max-width: 600px) {
+  .ai-page {
+    width: min(100% - 24px, 1000px);
+    margin: 30px auto;
+  }
+
+  .ai-form,
+  .ai-results {
+    padding: 18px;
+  }
+}

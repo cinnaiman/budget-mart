@@ -1,0 +1,59 @@
+
+.brands-section {
+  max-width: 1440px;
+  margin: 70px auto;
+  padding: 45px 6%;
+  background: #f7f9f5;
+}
+
+.brands-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.brands-heading h2 {
+  color: #24583c;
+  font-size: 30px;
+  margin-top: 8px;
+}
+
+.brands-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 15px;
+}
+
+.brand-card {
+  min-height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border: 1px solid #edf0e9;
+  border-radius: 8px;
+  color: #24583c;
+  font-size: 17px;
+  font-weight: 800;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .brands-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 450px) {
+  .brands-section {
+    padding: 35px 4%;
+  }
+
+  .brands-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .brand-card {
+    min-height: 65px;
+    font-size: 15px;
+  }
+}
