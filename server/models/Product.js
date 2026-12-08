@@ -9,6 +9,17 @@ const productSchema = new mongoose.Schema(
       trim: true
     },
 
+    brand: {
+      type: String,
+      default: "Generic",
+      trim: true
+    },
+
+    unit: {
+      type: String,
+      default: "1 pack"
+    },
+
     description: {
       type: String,
       required: true
@@ -44,12 +55,12 @@ const productSchema = new mongoose.Schema(
       type: Boolean,
       default: false
     },
+
     isActive: {
       type: Boolean,
       default: true
     }
   },
-  
   {
     timestamps: true
   }
