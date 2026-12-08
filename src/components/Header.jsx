@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./Header.css";
 
 function Header({ cartCount = 0 }) {
@@ -8,10 +9,10 @@ function Header({ cartCount = 0 }) {
       </div>
 
       <div className="main-header">
-        <a href="/" className="brand-logo">
+        <Link to="/" className="brand-logo">
           Budget<span>Mart</span>
           <small>FRESHNESS EVERY DAY</small>
-        </a>
+        </Link>
 
         <form className="search-bar" onSubmit={(e) => e.preventDefault()}>
           <input
@@ -23,36 +24,36 @@ function Header({ cartCount = 0 }) {
         </form>
 
         <div className="header-actions">
-          <a href="/login" className="header-action">
+          <Link to="/login" className="header-action">
             <span>♙</span>
             <small>Account</small>
-          </a>
+          </Link>
 
-          <a href="/wishlist" className="header-action">
+          <Link to="/orders" className="header-action">
             <span>♡</span>
-            <small>Wishlist</small>
-          </a>
+            <small>Orders</small>
+          </Link>
 
-          <a href="/cart" className="header-action cart-action">
+          <Link to="/cart" className="header-action cart-action">
             <span>🛒</span>
             <small>Cart ({cartCount})</small>
-          </a>
+          </Link>
         </div>
       </div>
 
       <nav className="main-navigation">
         <div className="navigation-links">
-          <a href="/">Home</a>
-          <a href="/products">Shop All</a>
-          <a href="/categories/fruits">Fruits & Vegetables</a>
-          <a href="/categories/dairy">Dairy & Eggs</a>
-          <a href="/categories/bakery">Bakery</a>
-          <a href="/categories/beverages">Beverages</a>
-          <a href="/offers" className="offers-link">Special Offers</a>
+          <Link to="/">Home</Link>
+          <Link to="/products">Shop All</Link>
+          <Link to="/products?category=fruits">Fruits & Vegetables</Link>
+          <Link to="/products?category=dairy">Dairy & Eggs</Link>
+          <Link to="/products?category=bakery">Bakery</Link>
+          <Link to="/products?category=beverages">Beverages</Link>
+          <Link to="/products?offers=true" className="offers-link">Special Offers</Link>
 
           {/* AI Features */}
-          <a href="/meal-planner">AI Meal Planner</a>
-          <a href="/budget-optimizer">AI Budget Optimizer</a>
+          <Link to="/meal-planner">AI Meal Planner</Link>
+          <Link to="/budget-optimizer">AI Budget Optimizer</Link>
         </div>
       </nav>
     </header>
