@@ -13,12 +13,16 @@ import chatRoutes from "./routes/chatRoutes.js";
 import aiRoutes from "./routes/aiRoutes.js";
 
 
+
 dotenv.config();
 
 const app = express();
 
 app.use(cors({
-  origin: "http://localhost:5173"
+  origin: [
+    "http://localhost:5173",
+    "https://budget-mart-omega.vercel.app"
+  ]
 }));
 
 app.use(express.json());
