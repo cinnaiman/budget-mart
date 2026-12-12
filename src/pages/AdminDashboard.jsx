@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { apiRequest, clearAuth, getCurrentUser } from "../services/api";
+import { apiRequest, clearAuth, getCurrentUser, uploadProductImage } from "../services/api";
 import "./AdminDashboard.css";
 
 function AdminDashboard() {
@@ -14,6 +14,7 @@ function AdminDashboard() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
+  const [imageUploading, setImageUploading] = useState(false);
 
   const [editingProduct, setEditingProduct] = useState(null);
   const [editingCategory, setEditingCategory] = useState(null);
@@ -88,6 +89,29 @@ function AdminDashboard() {
     }));
   };
 
+  const handleProductImageChange = async (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      setMessage("Please choose an image file.");
+      return;
+    }
+
+    setImageUploading(true);
+    setMessage("Uploading image to Cloudinary...");
+    try {
+      const imageUrl = await uploadProductImage(file);
+      setProductForm(previous => ({ ...previous, image: imageUrl }));
+      setMessage("Image uploaded to Cloudinary successfully.");
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setImageUploading(false);
+      event.target.value = "";
+    }
+  };
+
   const resetProductForm = () => {
     setProductForm({
       name: "",
@@ -106,6 +130,10 @@ function AdminDashboard() {
 
   const handleProductSubmit = async (event) => {
     event.preventDefault();
+    if (imageUploading) {
+      setMessage("Please wait for the image upload to finish.");
+      return;
+    }
     setMessage("");
 
     try {
@@ -420,13 +448,23 @@ function AdminDashboard() {
                 onChange={handleFormChange}
               />
 
-              <input
-                name="image"
-                placeholder="Product image URL"
-                value={productForm.image}
-                onChange={handleFormChange}
-                required
-              />
+              <label className="admin-image-upload">
+                Product image (Cloudinary)
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleProductImageChange}
+                  disabled={imageUploading}
+                  required={!productForm.image}
+                />
+              </label>
+              {imageUploading && <p>Uploading image...</p>}
+              {productForm.image && (
+                <div className="admin-image-preview">
+                  <img src={productForm.image} alt="Product preview" />
+                  <span>Image hosted on Cloudinary</span>
+                </div>
+              )}
 
               <select
                 name="category"

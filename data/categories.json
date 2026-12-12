@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Fruits & Vegetables",
+    "description": "Fruits & Vegetables for Budget Mart",
+    "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=85",
+    "slug": "fruits-vegetables",
+    "isActive": true
+  },
+  {
+    "name": "Dairy & Eggs",
+    "description": "Dairy & Eggs for Budget Mart",
+    "image": "https://images.unsplash.com/photo-1628088062854-d1870b4553da?auto=format&fit=crop&w=900&q=85",
+    "slug": "dairy-eggs",
+    "isActive": true
+  },
+  {
+    "name": "Grocery & Staples",
+    "description": "Grocery & Staples for Budget Mart",
+    "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=900&q=85",
+    "slug": "grocery-staples",
+    "isActive": true
+  },
+  {
+    "name": "Beverages",
+    "description": "Beverages for Budget Mart",
+    "image": "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85",
+    "slug": "beverages",
+    "isActive": true
+  },
+  {
+    "name": "Snacks & Biscuits",
+    "description": "Snacks & Biscuits for Budget Mart",
+    "image": "https://images.unsplash.com/photo-1621939514649-280e2aa2f2f2?auto=format&fit=crop&w=900&q=85",
+    "slug": "snacks-biscuits",
+    "isActive": true
+  },
+  {
+    "name": "Cooking Essentials",
+    "description": "Cooking Essentials for Budget Mart",
+    "image": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=85",
+    "slug": "cooking-essentials",
+    "isActive": true
+  },
+  {
+    "name": "Personal Care",
+    "description": "Personal Care for Budget Mart",
+    "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85",
+    "slug": "personal-care",
+    "isActive": true
+  },
+  {
+    "name": "Household",
+    "description": "Household for Budget Mart",
+    "image": "https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=900&q=85",
+    "slug": "household",
+    "isActive": true
+  },
+  {
+    "name": "Frozen Foods",
+    "description": "Frozen Foods for Budget Mart",
+    "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85",
+    "slug": "frozen-foods",
+    "isActive": true
+  },
+  {
+    "name": "Bakery",
+    "description": "Bakery for Budget Mart",
+    "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85",
+    "slug": "bakery",
+    "isActive": true
+  }
+]

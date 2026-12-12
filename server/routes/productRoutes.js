@@ -1,22 +1,31 @@
-
 import express from "express";
 import Product from "../models/Product.js";
+import Category from "../models/Category.js";
 import { protect, adminOnly } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
+
+const escapeRegex = (value) =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // GET ALL PRODUCTS + SEARCH + FILTER
 router.get("/", async (req, res) => {
   try {
     const { search, category, featured, sale } = req.query;
-
     const filter = { isActive: true };
 
-    if (search) {
-      filter.name = {
-        $regex: search,
-        $options: "i"
-      };
+    if (search?.trim()) {
+      const searchRegex = new RegExp(escapeRegex(search.trim()), "i");
+      const matchingCategories = await Category.find({ name: searchRegex })
+        .select("_id")
+        .lean();
+
+      filter.$or = [
+        { name: searchRegex },
+        { brand: searchRegex },
+        { description: searchRegex },
+        { category: { $in: matchingCategories.map((item) => item._id) } },
+      ];
     }
 
     if (category) {
@@ -38,12 +47,12 @@ router.get("/", async (req, res) => {
     res.status(200).json({
       success: true,
       count: products.length,
-      products
+      products,
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: error.message
+      message: error.message,
     });
   }
 });
@@ -53,24 +62,24 @@ router.get("/:id", async (req, res) => {
   try {
     const product = await Product.findOne({
       _id: req.params.id,
-      isActive: true
+      isActive: true,
     }).populate("category", "name slug");
 
     if (!product) {
       return res.status(404).json({
         success: false,
-        message: "Product not found."
+        message: "Product not found.",
       });
     }
 
     res.status(200).json({
       success: true,
-      product
+      product,
     });
   } catch (error) {
     res.status(400).json({
       success: false,
-      message: "Invalid product ID."
+      message: "Invalid product ID.",
     });
   }
 });
@@ -87,7 +96,7 @@ router.post("/", protect, adminOnly, async (req, res) => {
       category,
       stock,
       isFeatured,
-      isOnSale
+      isOnSale,
     } = req.body;
 
     const product = await Product.create({
@@ -99,18 +108,18 @@ router.post("/", protect, adminOnly, async (req, res) => {
       category,
       stock,
       isFeatured,
-      isOnSale
+      isOnSale,
     });
 
     res.status(201).json({
       success: true,
       message: "Product created successfully.",
-      product
+      product,
     });
   } catch (error) {
     res.status(400).json({
       success: false,
-      message: error.message
+      message: error.message,
     });
   }
 });
@@ -121,28 +130,25 @@ router.put("/:id", protect, adminOnly, async (req, res) => {
     const product = await Product.findByIdAndUpdate(
       req.params.id,
       { $set: req.body },
-      {
-        new: true,
-        runValidators: true
-      }
+      { new: true, runValidators: true }
     );
 
     if (!product) {
       return res.status(404).json({
         success: false,
-        message: "Product not found."
+        message: "Product not found.",
       });
     }
 
     res.status(200).json({
       success: true,
       message: "Product updated successfully.",
-      product
+      product,
     });
   } catch (error) {
     res.status(400).json({
       success: false,
-      message: error.message
+      message: error.message,
     });
   }
 });
@@ -159,18 +165,18 @@ router.delete("/:id", protect, adminOnly, async (req, res) => {
     if (!product) {
       return res.status(404).json({
         success: false,
-        message: "Product not found."
+        message: "Product not found.",
       });
     }
 
     res.status(200).json({
       success: true,
-      message: "Product deactivated successfully."
+      message: "Product deactivated successfully.",
     });
   } catch (error) {
     res.status(400).json({
       success: false,
-      message: "Invalid product ID."
+      message: "Invalid product ID.",
     });
   }
 });

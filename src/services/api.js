@@ -40,3 +40,20 @@ export const apiRequest = async (endpoint, options = {}) => {
 
   return data;
 };
+
+// Uploads an image to the protected backend endpoint; Cloudinary credentials stay on the server.
+export const uploadProductImage = async (file) => {
+  const token = getToken();
+  const formData = new FormData();
+  formData.append("image", file);
+
+  const response = await fetch(`${API_BASE_URL}/uploads/image`, {
+    method: "POST",
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    body: formData
+  });
+
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.message || "Image upload failed.");
+  return data.image;
+};

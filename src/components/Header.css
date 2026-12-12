@@ -71,17 +71,38 @@
   font-size: 13px;
 }
 
+.search-bar:focus-within {
+  border-color: #83a94c;
+  box-shadow: 0 0 0 3px rgba(131, 169, 76, 0.13);
+}
+
 .search-bar button {
-  padding: 0 23px;
   border: none;
+  cursor: pointer;
+}
+
+.search-bar .search-submit {
+  padding: 0 23px;
   background: #24583c;
   color: white;
   font-weight: 600;
   font-size: 13px;
+  transition: background 0.2s ease;
 }
 
-.search-bar button:hover {
+.search-bar .search-submit:hover {
   background: #19432d;
+}
+
+.search-bar .search-clear {
+  padding: 0 10px;
+  background: transparent;
+  color: #718075;
+  font-size: 22px;
+}
+
+.search-bar .search-clear:hover {
+  color: #24583c;
 }
 
 /* Header Actions */

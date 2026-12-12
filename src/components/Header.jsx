@@ -1,7 +1,28 @@
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./Header.css";
 
 function Header({ cartCount = 0 }) {
+  const [search, setSearch] = useState("");
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    setSearch(new URLSearchParams(location.search).get("search") || "");
+  }, [location.search]);
+
+  const handleSearch = (event) => {
+    event.preventDefault();
+    const params = new URLSearchParams(location.search);
+    const value = search.trim();
+
+    if (value) params.set("search", value);
+    else params.delete("search");
+
+    const query = params.toString();
+    navigate(`/products${query ? `?${query}` : ""}`);
+  };
+
   return (
     <header className="site-header">
       <div className="announcement-bar">
@@ -14,13 +35,25 @@ function Header({ cartCount = 0 }) {
           <small>FRESHNESS EVERY DAY</small>
         </Link>
 
-        <form className="search-bar" onSubmit={(e) => e.preventDefault()}>
+        <form className="search-bar" onSubmit={handleSearch} role="search">
           <input
-            type="text"
-            placeholder="Search for products, brands and more..."
-            aria-label="Search products"
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Search products, brands and categories..."
+            aria-label="Search products, brands and categories"
           />
-          <button type="submit">Search</button>
+          {search && (
+            <button
+              className="search-clear"
+              type="button"
+              onClick={() => setSearch("")}
+              aria-label="Clear search"
+            >
+              ×
+            </button>
+          )}
+          <button className="search-submit" type="submit">Search</button>
         </form>
 
         <div className="header-actions">
@@ -45,13 +78,11 @@ function Header({ cartCount = 0 }) {
         <div className="navigation-links">
           <Link to="/">Home</Link>
           <Link to="/products">Shop All</Link>
-          <Link to="/products?category=fruits">Fruits & Vegetables</Link>
-          <Link to="/products?category=dairy">Dairy & Eggs</Link>
+          <Link to="/products?category=fruits">Fruits &amp; Vegetables</Link>
+          <Link to="/products?category=dairy">Dairy &amp; Eggs</Link>
           <Link to="/products?category=bakery">Bakery</Link>
           <Link to="/products?category=beverages">Beverages</Link>
           <Link to="/products?offers=true" className="offers-link">Special Offers</Link>
-
-          {/* AI Features */}
           <Link to="/meal-planner">AI Meal Planner</Link>
           <Link to="/budget-optimizer">AI Budget Optimizer</Link>
         </div>
